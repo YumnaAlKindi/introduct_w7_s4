@@ -161,3 +161,13 @@ h1 small {
 .edited {
   color: #92400e;
 }
+
+.badge {
+  background: #2563eb;
+  color: white;
+  font-size: 0.65rem;
+  font-weight: 700;
+  padding: 2px 6px;
+  border-radius: 999px;
+  vertical-align: middle;
+}

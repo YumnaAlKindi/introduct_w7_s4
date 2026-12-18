@@ -38,7 +38,9 @@ function startEdit(post) {
   authorInput.value = post.author;
   titleInput.value = post.title;
   textInput.value = post.text;
-  // TODO Step 6: call updateTextCount()
+  updateTextCount();
+  // TODO Step 6: call updateTextCount() ==> DONE
+  
   titleInput.focus();
 }
 
@@ -53,11 +55,15 @@ function resetForm() {
   titleInput.value = "";
   textInput.value = "";
   formMessage.textContent = "";
-  // TODO Step 6: call updateTextCount()
+  updateTextCount();
+
+  // TODO Step 6: call updateTextCount() ==> DONE
 }
 
 function updateTextCount() {
   // TODO: textCount.textContent = "120 / 500" (the length of the text and textInput.maxLength)
+
+  textCount.textContent = `${textInput.value.length} / ${textInput.maxLength}`;
 }
 
 async function renamePost(post) {
