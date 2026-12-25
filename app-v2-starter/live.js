@@ -1,4 +1,3 @@
-// Step 5: the live board.
 
 async function refreshQuietly() {
   // TODO 1: in try: load the posts into allPosts and call showPosts()
@@ -7,6 +6,7 @@ async function refreshQuietly() {
   try{
     allPosts = await request("/posts");
     showPosts();
+    rememberSeen();
     
   }catch(e){
     //nothing
@@ -23,9 +23,10 @@ function toggleLive() {
   // TODO 2: else clearInterval(timerId) and set timerId to null
 
   if(liveInput.checked){
-    intervalId = setInterval(refreshQuietly, 10000); //need to remove interval when we dont need it --> memory leak 
+    timerId = setInterval(refreshQuietly, 10000); //need to remove interval when we dont need it --> memory leak 
   }
   else{
     clearInterval(timerId);
+    timerId = null;
   }
 }

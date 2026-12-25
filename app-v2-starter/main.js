@@ -1,4 +1,3 @@
-// Event listeners and the start of the app. It is loaded last.
 
 refreshButton.addEventListener("click", loadPosts);
 form.addEventListener("submit", submitForm);

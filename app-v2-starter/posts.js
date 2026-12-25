@@ -43,7 +43,15 @@ function createPost(post) {
     info.append(edited);
   }
 
-  item.append(createElement("h3", post.title), createElement("p", post.text), info);
+  const heading = createElement("h3", post.title);
+
+  if (isNew(post)) {
+    const badge = createElement("span", "NEW");
+    badge.className = "badge-new";
+    heading.append(" ", badge);
+  }
+
+  item.append(heading, createElement("p", post.text), info);
 
   if (getKeys()[post.id]) {
     const actions = document.createElement("div");
@@ -54,14 +62,7 @@ function createPost(post) {
       createButton("Delete", "danger", () => deletePost(post.id)),
     );
 
-    const title = createElement("h3", post.title);
-    if (isNew(post)) {
-      const badge = createElement("span", "NEW");
-      badge.className = "badge";
-      title.append(" ", badge);
-    }
-
-    item.append(title, createElement("p", post.text), info);
+    item.append(actions);
   }
 
   return item;
@@ -84,7 +85,7 @@ function renderPosts(posts) {
   
 
   countBox.textContent = allPosts.length 
-  ? `Showing ${posts.length} of ${allPosts.length}`
+  ? `Showing ${posts.length} of ${allPosts.length} posts`
   : '';
 
   posts.forEach((post) => list.append(createPost(post)));
@@ -118,8 +119,6 @@ function getVisiblePosts() {
 
   //mine input
 
-  console.log(mineInput.checked)
-
   if(mineInput.checked === true){
     const keys = getKeys()
     console.log(keys)
@@ -128,15 +127,6 @@ function getVisiblePosts() {
 
     console.log(posts)
   }
-
-  // TODO Step 1: keep only the posts whose title includes the search text.
-  // Use searchInput.value, trim() and toLowerCase() on both sides.
-
-  // TODO Step 2: sort the posts by createdAt. The value of sortSelect is "newest" or "oldest".
-
-  // TODO Step 3: if mineInput.checked, keep only the posts with a key in getKeys().
-
-  
 
   return posts;
 }

@@ -162,12 +162,11 @@ h1 small {
   color: #92400e;
 }
 
-.badge {
-  background: #2563eb;
+.badge-new {
+  background: #1d4ed8;
   color: white;
-  font-size: 0.65rem;
-  font-weight: 700;
+  font-size: 0.7rem;
   padding: 2px 6px;
-  border-radius: 999px;
-  vertical-align: middle;
+  border-radius: 6px;
 }
+
